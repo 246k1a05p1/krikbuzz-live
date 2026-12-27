@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Krikbuzz Live</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="live-dot" aria-hidden="true"></span>
+      <h1>Krikbuzz Live</h1>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="replay-btn" class="ghost-btn">Test Replay</button>
+      <span id="conn-status" class="badge" role="status" aria-live="polite">Connecting…</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="strip-wrap" aria-label="Live matches">
+      <div id="match-strip" class="match-strip" role="tablist"></div>
+    </section>
+
+    <section class="hero card" aria-labelledby="scoreboard">
+      <div class="hero-top">
+        <div>
+          <p id="match-title" class="eyebrow">IND vs AUS — Live Demo T20</p>
+          <h2 id="scoreboard" class="scoreboard">Loading…</h2>
+        </div>
+        <div id="auth-pill" class="pill">Guest</div>
+      </div>
+      <div id="recent-balls" class="ball-strip" aria-label="Recent deliveries"></div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Match sections">
+      <button type="button" class="tab active" data-tab="feed" role="tab" aria-selected="true">Live Feed</button>
+      <button type="button" class="tab" data-tab="predict" role="tab" aria-selected="false">Predict &amp; Rank</button>
+      <button type="button" class="tab" data-tab="chat" role="tab" aria-selected="false">Chat &amp; AI</button>
+      <button type="button" class="tab" data-tab="account" role="tab" aria-selected="false">Account</button>
+    </nav>
+
+    <section id="panel-feed" class="panel active stack-lg">
+      <div class="scorecard-grid">
+        <div class="card">
+          <h3>Batting Scorecard</h3>
+          <div class="table-wrap">
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>Batter</th>
+                  <th class="num">R</th>
+                  <th class="num">B</th>
+                  <th class="num">SR</th>
+                </tr>
+              </thead>
+              <tbody id="batting-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Bowling Scorecard</h3>
+          <div class="table-wrap">
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>Bowler</th>
+                  <th class="num">O</th>
+                  <th class="num">R</th>
+                  <th class="num">W</th>
+                  <th class="num">Econ</th>
+                </tr>
+              </thead>
+              <tbody id="bowling-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head">
+          <h2>Ball-by-Ball Feed</h2>
+          <button type="button" id="sim-btn" class="secondary-btn hidden">Simulate Ball (Admin)</button>
+        </div>
+        <div id="ball-feed" class="feed" role="log" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="panel-predict" class="panel card">
+      <h2>Next Over Prediction</h2>
+      <form id="pred-form" class="row">
+        <input type="number" name="over" min="1" placeholder="Over #" required aria-label="Over number" />
+        <select name="bucket" aria-label="Runs bucket">
+          <option value="0-5">0–5 runs</option>
+          <option value="6-10">6–10 runs</option>
+          <option value="11+">11+ runs</option>
+        </select>
+        <button type="submit">Lock Prediction</button>
+      </form>
+      <div class="quick-buckets" aria-label="Quick bucket presets">
+        <button type="button" class="chip" data-bucket="0-5">0–5</button>
+        <button type="button" class="chip" data-bucket="6-10">6–10</button>
+        <button type="button" class="chip" data-bucket="11+">11+</button>
+      </div>
+      <div id="pred-msg" class="muted" role="status"></div>
+
+      <h3>Leaderboard</h3>
+      <ol id="leaderboard" class="leaderboard"></ol>
+    </section>
+
+    <section id="panel-chat" class="panel card">
+      <h2>Ask the Match</h2>
+      <form id="ask-form" class="row">
+        <input type="text" name="question" placeholder="Who is the top scorer?" required aria-label="Question" />
+        <button type="submit">Ask</button>
+      </form>
+      <p id="ask-answer" class="callout" role="status">Ask a grounded question about the match.</p>
+
+      <h2>Fan Chat</h2>
+      <div id="chat-feed" class="feed" role="log" aria-live="polite"></div>
+      <form id="chat-form" class="row">
+        <input type="text" name="text" placeholder="Say something…" required aria-label="Chat message" />
+        <button type="submit">Send</button>
+      </form>
+      <div id="chat-err" class="error" role="alert"></div>
+    </section>
+
+    <section id="panel-account" class="panel card">
+      <h2>Account &amp; Roles</h2>
+      <div id="auth-status" class="muted">Not signed in</div>
+      <form id="auth-form" class="stack">
+        <input type="text" name="name" placeholder="Name (for sign up)" aria-label="Name" />
+        <input type="email" name="email" placeholder="Email" required aria-label="Email" />
+        <input type="password" name="password" placeholder="Password" required aria-label="Password" />
+        <div class="row">
+          <button type="submit">Login</button>
+          <button type="button" id="signup-btn" class="secondary-btn">Sign up</button>
+          <button type="button" id="logout-btn" class="ghost-btn">Logout</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
