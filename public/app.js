@@ -60,16 +60,28 @@ function renderAuthStatus() {
 }
 
 function setActiveTab(tab) {
-  const isFeed = tab === "feed";
-  const isPred = tab === "predict";
-  const isChat = tab === "chat";
-  el("panel-feed")?.classList.toggle("hidden", !isFeed);
-  el("panel-predict")?.classList.toggle("hidden", !isPred);
-  el("panel-chat")?.classList.toggle("hidden", !isChat);
-  el("tab-feed")?.classList.toggle("active", isFeed);
-  el("tab-predict")?.classList.toggle("active", isPred);
-  el("tab-chat")?.classList.toggle("active", isChat);
+  const key =
+    tab === "predict" || tab === "chat" || tab === "account" ? tab : "feed";
+
+  document.querySelectorAll(".tabs .tab[data-tab]").forEach((btn) => {
+    const active = btn.dataset.tab === key;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  ["feed", "predict", "chat", "account"].forEach((name) => {
+    const panel = document.getElementById(`panel-${name}`);
+    if (!panel) return;
+    const active = name === key;
+    panel.classList.toggle("active", active);
+    panel.classList.toggle("hidden", !active);
+    panel.style.display = active ? "" : "none";
+  });
 }
+
+document.querySelectorAll(".tabs .tab[data-tab]").forEach((btn) => {
+  btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+});
 
 function renderMatchStrip() {
   const strip = el("match-strip");
